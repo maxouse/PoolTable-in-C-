@@ -48,29 +48,66 @@ Window {
         // 2. LES BILLES
         Repeater {
             model: vueObjetJeu.allBalls
-            delegate: Rectangle {
+            delegate: Item { // On utilise un Item global pour superposer les couches
                 width: modelData.radius * 2
                 height: width
-                radius: modelData.radius
-                color: modelData.isWhite ? "white" : "red"
-
-                x: modelData.x - radius
-                y: modelData.y - radius
+                x: modelData.x - modelData.radius
+                y: modelData.y - modelData.radius
+                z: 2
 
                 opacity: modelData.isSunk ? 0.0 : 1.0
                 Behavior on opacity {
                     NumberAnimation { duration: 200 }
                 }
 
-                z: 2
-
+                // Couche 1 : La couleur de base de la bille (venue du C++)
                 Rectangle {
-                    width: parent.width * 0.2
-                    height: width
+                    anchors.fill: parent
                     radius: width / 2
-                    color: "#ffffffaa"
-                    x: parent.width * 0.25
-                    y: parent.height * 0.25
+                    color: modelData.color
+
+                    // La pastille blanche pour le numéro
+                    Rectangle {
+                        // Un cercle blanc deux fois plus petit que la bille
+                        width: parent.width * 0.55
+                        height: width
+                        radius: width / 2
+                        color: "white"
+                        anchors.centerIn: parent
+
+                        // On n'affiche la pastille que si le numéro est plus grand que 0 (pas sur la blanche)
+                        visible: modelData.number > 0
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: modelData.number
+                            // Taille du texte proportionnelle à la pastille
+                            font.pixelSize: parent.height * 0.7
+                            font.bold: true
+                            color: "black"
+                        }
+                    }
+                }
+
+                // Couche 2 : L'ombre sphérique (Assombrit le bas et la droite)
+                Rectangle {
+                    anchors.fill: parent
+                    radius: width / 2
+                    gradient: Gradient {
+                        GradientStop { position: 0.0; color: "#00000000" } // Transparent au centre/haut
+                        GradientStop { position: 1.0; color: "#aa000000" } // Noir semi-transparent en bas
+                    }
+                }
+
+                // Couche 3 : Le reflet de la lumière (La "brillance" incurvée en haut à gauche)
+                Rectangle {
+                    width: parent.width * 0.6
+                    height: parent.height * 0.35
+                    radius: parent.width
+                    color: "#88ffffff" // Blanc semi-transparent
+                    x: parent.width * 0.1
+                    y: parent.height * 0.05
+                    rotation: -25
                 }
             }
         }
@@ -121,7 +158,7 @@ Window {
                 }
             }
         }
-    } // <--- C'EST ICI QU'IL FALLAIT FERMER LA TABLE !
+    }
 
     // ====================================================
     // L'INTERFACE UTILISATEUR (HUD) - Enfant de visualWindow

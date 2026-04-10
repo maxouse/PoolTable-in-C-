@@ -54,3 +54,7 @@
             emit sunkChanged(); // On prévient l'affichage
         }
     }
+
+    void Ball::setColor(QString c) {
+        color = c;
+    }

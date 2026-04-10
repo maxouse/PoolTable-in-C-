@@ -18,12 +18,25 @@ GameManager::GameManager(QObject *parent) : QObject(parent)
     whitePos[0] = poolTable.getWidth() * 0.25;
     whitePos[1] = poolTable.getHeight() * 0.5;
     whiteBall->setPosition(whitePos);
+    // --- LA BILLE BLANCHE ---
     whiteBall->setIsWhite(true);
+    whiteBall->setColor("#ffffff");
+    whiteBall->setNumber(0);
     allBalls.push_back(whiteBall);
 
-    // Création du triangle (15 billes)
+    // Ordre de placement officiel pour un beau triangle
+    // L'index 4 (le 5ème chiffre) est bien le 8 !
+    int placement[15] = {
+        1,          // Ligne 1 (Apex)
+        9, 2,       // Ligne 2
+        10, 8, 3,   // Ligne 3 (La 8 est au centre !)
+        11, 7, 14, 4, // Ligne 4
+        5, 13, 15, 6, 12 // Ligne 5 (Coins : un plein (5), un rayé (12))
+    };
+
     double startX = poolTable.getWidth() * 0.7;
     double startY = poolTable.getHeight() * 0.5;
+    int index = 0;
 
     for (int row = 0; row < 5; ++row) {
         for (int col = 0; col <= row; ++col) {
@@ -33,6 +46,22 @@ GameManager::GameManager(QObject *parent) : QObject(parent)
             pos[1] = startY - (row * radius) + (col * (diameter + 0.1));
             b->setPosition(pos);
             b->setIsWhite(false);
+
+            // 1. On donne le numéro en fonction du placement
+            int num = placement[index];
+            b->setNumber(num);
+
+            // 2. On déduit la couleur automatiquement grâce au numéro
+            if (num == 1 || num == 9)       b->setColor("#f1c40f"); // Jaune
+            else if (num == 2 || num == 10) b->setColor("#2980b9"); // Bleu
+            else if (num == 3 || num == 11) b->setColor("#e74c3c"); // Rouge
+            else if (num == 4 || num == 12) b->setColor("#8e44ad"); // Violet
+            else if (num == 5 || num == 13) b->setColor("#e67e22"); // Orange
+            else if (num == 6 || num == 14) b->setColor("#27ae60"); // Vert
+            else if (num == 7 || num == 15) b->setColor("#800000"); // Bordeaux
+            else if (num == 8)              b->setColor("#111111"); // Noir
+
+            index++;
             allBalls.push_back(b);
         }
     }

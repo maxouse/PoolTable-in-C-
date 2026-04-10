@@ -13,6 +13,8 @@ class Ball : public QObject // Doit hériter de QObject
     Q_PROPERTY(bool isSunk READ getIsSunk NOTIFY sunkChanged)
     Q_PROPERTY(bool isWhite READ getIsWhite CONSTANT)
     Q_PROPERTY(double radius READ getRadius CONSTANT)
+    Q_PROPERTY(QString color READ getColor CONSTANT) //couleurs des boules
+    Q_PROPERTY(int number READ getNumber CONSTANT) //numéro des boules
 
 
 private:
@@ -24,6 +26,8 @@ private:
     VectorN velocity;
     VectorN position;
     bool isWhite;
+    QString color;
+    int number;
 
 public:
     explicit Ball(QObject *parent = nullptr);
@@ -38,12 +42,16 @@ public:
     bool getIsSunk() const { return isSunk; }
     double getRadius()const { return r;}
     bool getIsWhite() const {return isWhite;}
+    QString getColor() const { return color; }
+    int getNumber() const { return number; }
 
     //sets
     void setIsSunk(bool b);
     void setVelocity(const VectorN &V);
     void setPosition(const VectorN &P);
     void setIsWhite(bool b) {isWhite = b; return;}
+    void setColor(QString c);
+    void setNumber(int n) { number = n; }
 
 
 signals:
