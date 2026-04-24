@@ -1,93 +1,102 @@
-# Project-PoolTable-C++
+## Concepteurs
+* **Maxence CHAUMONT**
+* Professeur : Stephane Derrode
 
+## Description du projet
+Ce projet est un jeu de billard complet développé en **C++** avec le framework **Qt/QML**. Il intègre un moteur physique personnalisé, une gestion audio avancée et une interface utilisateur dynamique. Le projet a été conçu en respectant les principes de la programmation orientée objet et les bonnes pratiques de gestion de la mémoire.
 
+---
 
-## Getting started
+## 📜 Règles du jeu
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Ce jeu propose une version d'arcade inspirée du billard américain classique, avec un système de score dynamique.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+**Objectif Principal :**
+* Rentrez les billes numérotées dans les trous pour marquer des points (+500 pts par bille).
+* La **bille noire (N°8)** doit impérativement être empochée en **tout dernier** pour remporter la victoire (+5000 pts). 
 
-## Add your files
+**Fautes et Pénalités :**
+* **Bille blanche empochée :** C'est une faute ! Vous perdez 1000 points et la bille blanche doit être replacée manuellement sur le tapis à l'aide de la souris.
+* **Défaite immédiate :** Si la bille noire (8) tombe dans un trou alors qu'il reste encore d'autres billes numérotées sur la table, la partie est instantanément perdue.
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+---
 
-```
-cd existing_repo
-git remote add origin https://gitlab.ec-lyon.fr/mchaumon/project-pooltable-c.git
-git branch -M main
-git push -uf origin main
-```
+## Fonctionnalités
 
-## Integrate with your tools
+### Modes de jeu
+* **Mode Classique (15 billes) :** Le triangle complet est formé pour une partie standard.
+<br><img src="Images/15boules.png" alt="Classique" width="500">
 
-* [Set up project integrations](https://gitlab.ec-lyon.fr/mchaumon/project-pooltable-c/-/settings/integrations)
+* **Mode Entraînement (3 billes) :** Un mode simplifié avec seulement 3 billes (la 1, la 2 et la noire) pour tester ses trajectoires.
+<br><img src="Images/3boules.png" alt="3 billes" width="500">
 
-## Collaborate with your team
+### Moteur Physique
+* Gestion des collisions bille-bille et bille-bande avec résolution d'impulsion.
+* Friction réaliste (frottement du tapis).
+* Détection de la chute des billes dans les 6 trous de la table.
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Expérience Audio (Sound Design)
+* **Layering sonore :** Superposition d'un son de roulement sourd dans le rail et d'un "Ding" cristallin lors d'un empochage.
+* **Variations aléatoires :** 5 sons de récompense différents sont tirés au sort pour éviter la fatigue auditive.
+* **Musique de fond :** Intégration d'une ambiance musicale réglable.
 
-## Test and Deploy
+### Interface Utilisateur (HUD)
+* Système de "Popups" de score dynamiques s'affichant au-dessus des trous.
+* Menus complets : Écran d'accueil, Menu de fin (GameOver) et Paramètres audio (sliders de volume).
+<br><img src="Images/demarrage.png" alt="Demarrage" width="500">
+<br><img src="Images/defaite.png" alt="Defaite" width="500">
+<br><img src="Images/victoire.png" alt="Victoire" width="500">
+* Chronomètre et calcul du Meilleur Score (Best Score) persistants pendant la session.
 
-Use the built-in continuous integration in GitLab.
+### Commandes (Usage)
+* **Souris :** Faire pivoter la queue autour de la bille blanche.
+* **Barre Espace :** Maintenir pour charger la puissance de tir (jauge visuelle).
+<br><img src="Images/barre.png" alt="Barre de puissance" width="500">
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+* **Clic gauche :** Verrouiller la visée / Déclencher le tir.
+* **Paramètres (icône ⚙️) :** Accès aux réglages de volume en plein jeu. Appuyer sur ce bouton met le jeu en pause.
+<br><img src="Images/parametres.png" alt="Paramètres" width="500">
 
-***
+---
 
-# Editing this README
+## Aspects Techniques & Bonnes Pratiques
+* **Gestion de la mémoire :** Implémentation de la **Règle des 3** (destructeur, constructeur de recopie, opérateur d'affectation) pour la classe `VectorN`. Utilisation de l'arbre parent-enfant de Qt pour les objets `QObject`.
+* **Programmation Défensive :** Utilisation d'**exceptions** (`std::invalid_argument`, `std::out_of_range`) pour sécuriser les manipulations de vecteurs et les accès mémoire.
+* **Clarté du code :** Découpage modulaire (GameManager, PhysicsEngine, Ball, Table, Cue) et utilisation de signaux/slots pour la communication C++/QML.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+---
 
-## Suggestions for a good README
+## ⚠️ Problèmes rencontrés
+* **Décodage Audio :** Difficultés avec le moteur `QSoundEffect` et certaines bibliothèques FFmpeg sous Windows (MinGW). Solution : Migration vers une lecture de fichiers locaux hors-ressources avec nettoyage des métadonnées via Audacity.
+* **Portée QML (Scoping) :** Conflit d'ID lors des animations de popups entraînant la disparition visuelle du tapis vert. Résolu par une isolation stricte des `target` d'animation.
+* **Collisions Statiques :** Problème de billes qui s'interpénètrent. Résolu par l'ajout d'une étape de séparation géométrique (overlap) avant le calcul des vitesses.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+---
 
-## Name
-Choose a self-explaining name for your project.
+## État de finalisation
+Le projet est **Terminé**. 
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+---
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## Évolution de l'Architecture (Conception Orientée Objet)
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Au cours du développement, l'architecture logicielle du projet a été profondément remaniée pour répondre aux exigences académiques (gestion stricte de la mémoire, clarté du code) et pour basculer sur une interface plus moderne. 
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Voici la comparaison entre notre conception initiale et le diagramme de classes final :
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### 1. Diagramme UML Prévisionnel (Initial)
+<img src="Images/uml1.png" alt="UML Initial" width="700">
+*L'architecture de départ*
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### 2. Diagramme UML Final (Réalisé)
+<img src="Images/uml2.png" alt="UML Final" width="700">
+*L'architecture finale, intégrée sous Qt/QML avec une stricte gestion de la mémoire.*
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### 🔄 Les 4 grands changements architecturaux
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+* **Migration de SFML vers le framework Qt :** Initialement pensé pour SFML (avec une classe `Renderer` dédiée), le projet a migré vers **Qt/QML**. Les classes principales (`GameManager`, `Cue`, `Ball`, `Table`) héritent désormais toutes de `QObject`. Cela a permis de déléguer le rendu graphique au moteur QML et de mettre en place un système de **Signaux/Slots** robuste pour la communication entre la logique C++ et l'interface utilisateur.
+* **Création d'un moteur mathématique "Maison" (`VectorN`) :** Afin de supprimer la dépendance à la structure `sf::Vector2f` de SFML et de démontrer notre maîtrise du C++, nous avons développé de zéro la classe `VectorN`. Cette classe gère des tableaux dynamiques et respecte strictement la **Règle des 3** (Destructeur, Constructeur de recopie, Opérateur d'affectation) pour éviter toute fuite de mémoire (memory leak) lors des calculs physiques.
+* **Enrichissement du Contrôleur Principal (`GameManager`) :** Prévu à l'origine comme une simple boucle d'événements (`init`, `update`), le `GameManager` est devenu une véritable machine à états complexe. Il gère le score, les fautes, les modes de jeu, et expose des méthodes appelables directement depuis l'interface visuelle (ex: `shoot()`, `placeWhiteBall()`).
+* **Rigueur des relations (Composition vs Agrégation) :** Le diagramme final reflète précisément le cycle de vie de la mémoire :
+    * **Composition :** Le `GameManager` possède instancieusement la `Table`, la `Cue` et le `PhysicsEngine`. Si le jeu s'arrête, ces composants sont détruits avec lui.
+    * **Agrégation :** Les billes (`Ball`) sont instanciées dynamiquement via des pointeurs. Le `GameManager` gère ce cycle de vie en exploitant l'arbre parent-enfant natif de Qt (`new Ball(this)`).
