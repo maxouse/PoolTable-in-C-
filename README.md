@@ -6,6 +6,14 @@
 Ce projet est un jeu de billard complet développé en **C++** avec le framework **Qt/QML**. Il intègre un moteur physique personnalisé, une gestion audio avancée et une interface utilisateur dynamique. Le projet a été conçu en respectant les principes de la programmation orientée objet et les bonnes pratiques de gestion de la mémoire.
 
 ---
+## Compilation et Exécution (Prérequis)
+Ce dépôt contient le code source du projet. Pour lancer le jeu, vous devez le compiler localement :
+
+1. Assurez-vous d'avoir installé **Qt Creator** et le framework **Qt 6**.
+2. Clonez ou téléchargez ce dépôt sur votre machine.
+3. Ouvrez le fichier `CMakeLists.txt` (ou `.pro`) situé dans le dossier `Billard` via Qt Creator.
+4. Configurez le projet avec votre compilateur par défaut (ex: MinGW 64-bit).
+5. Cliquez sur **Exécuter** (Bouton Play vert) pour compiler et lancer l'interface.
 
 ## 📜 Règles du jeu
 
