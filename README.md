@@ -42,6 +42,9 @@ Ce jeu propose une version d'arcade inspirée du billard américain classique, a
 
 ### Interface Utilisateur (HUD)
 * Système de "Popups" de score dynamiques s'affichant au-dessus des trous.
+
+<img src="Images/demo.gif" alt="Démo du jeu" width="500">
+
 * Menus complets : Écran d'accueil, Menu de fin (GameOver) et Paramètres audio (sliders de volume).
 
 *Ecran d'accueil*
