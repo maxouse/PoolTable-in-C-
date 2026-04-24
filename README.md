@@ -44,16 +44,16 @@ Ce jeu propose une version d'arcade inspirée du billard américain classique, a
 * Système de "Popups" de score dynamiques s'affichant au-dessus des trous.
 * Menus complets : Écran d'accueil, Menu de fin (GameOver) et Paramètres audio (sliders de volume).
 
-Ecran d'accueil
+*Ecran d'accueil*
 
 <br><img src="Images/demarrage.png" alt="Demarrage" width="500">
 
 
-Ecran de défaite
+*Ecran de défaite*
 
 <br><img src="Images/defaite.png" alt="Defaite" width="500">
 
-Ecran de victoire 
+*Ecran de victoire* 
 
 <br><img src="Images/victoire.png" alt="Victoire" width="500">
 
