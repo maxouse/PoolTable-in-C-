@@ -22,15 +22,18 @@
     }
 
     void Ball::setVelocity(const VectorN& V) {
-        if (V.getTaille() == velocity.getTaille()) {
-            velocity = V;
+        // Si la taille ne correspond pas, on rejette la modification violemment
+        if (V.getTaille() != velocity.getTaille()) {
+            throw std::invalid_argument("Erreur Ball : La vélocité assignée doit être un vecteur de dimension 2.");
         }
+        velocity = V;
     }
 
     void Ball::setPosition(const VectorN& P) {
-        if (P.getTaille() == position.getTaille()) {
-            position = P;
+        if (P.getTaille() != position.getTaille()) {
+            throw std::invalid_argument("Erreur Ball : La position assignée doit être un vecteur de dimension 2.");
         }
+        position = P;
     }
 
     bool Ball::isMotionless() {

@@ -4,7 +4,7 @@ Table::Table(QObject *parent) :
     QObject(parent),
     width(700),
     height(350),
-    friction(0.4),
+    friction(0.6),
     bordureWidth(15),
     pockets(6){
     pockets.push_back(VectorN(2)); pockets[0][0] = bordureWidth;           pockets[0][1] = bordureWidth;          // HAUT GAUCHE
@@ -21,7 +21,7 @@ void Table::checkPockets(Ball &ball){
         VectorN diff = pockets[i] - ball.getPosition();
         double dist = diff.getNorm();
 
-        if (dist < 0.8*pocketRadius) {
+        if (dist < 1.1*pocketRadius) {
             ball.setIsSunk(true);
 
             VectorN zero(2);

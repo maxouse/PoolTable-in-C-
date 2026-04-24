@@ -10,9 +10,8 @@ public:
     PhysicsEngine();
     void applyFriction(Ball &ball, double dt,const Table &table);
     bool checkCollision(const Ball &Ball1, const Ball &Ball2);
-    void resolveCollision(Ball &Ball1, Ball &Ball2);
-    void resolveWallCollision(Ball &Ball, const Table &Table);
-
+    bool resolveCollision(Ball &Ball1, Ball &Ball2);
+    bool resolveWallCollision(Ball &Ball, const Table &Table);
 };
 
 #endif // PHYSICSENGINE_H

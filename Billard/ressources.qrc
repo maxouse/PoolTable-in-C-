@@ -1,0 +1,13 @@
+<RCC>
+    <qresource prefix="/">
+        <file>sounds/tir.wav</file>
+        <file>sounds/bille_bille.wav</file>
+        <file>sounds/bille_bande.wav</file>
+        <file>sounds/trou_faute.wav</file>
+        <file>sounds/trou.wav</file>
+	<file>sounds/ding_1.wav</file>
+	<file>sounds/ding_2.wav</file>
+	<file>sounds/ding_3.wav</file>
+	<file>sounds/ding_4.wav</file>
+	<file>sounds/ding_5.wav</file>
+</RCC>

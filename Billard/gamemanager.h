@@ -15,7 +15,7 @@ class GameManager : public QObject
 {
     Q_OBJECT
 
-    // 1. Déclaration des propriétés pour le QML
+    // Déclaration des propriétés pour le QML
     Q_PROPERTY(int score READ getScore NOTIFY scoreChanged)
     Q_PROPERTY(QVariantList allBalls READ getAllBalls NOTIFY allBallsChanged)
     Q_PROPERTY(double tableWidth READ getTableWidth CONSTANT)
@@ -23,6 +23,7 @@ class GameManager : public QObject
     Q_PROPERTY(int state READ getState NOTIFY stateChanged)
     Q_PROPERTY(Cue* cue READ getCue CONSTANT)
     Q_PROPERTY(double bordureWidth READ getBordureWidth CONSTANT)
+
 
 private:
     std::vector<Ball*> allBalls;
@@ -33,6 +34,8 @@ private:
 
     int score;
     bool isFoul;
+    bool isPaused = false;
+    int currentMode = 15; // Mémorise le mode de jeu choisi
 
 public:
     explicit GameManager(QObject *parent = nullptr);
@@ -40,6 +43,9 @@ public:
 
     Q_INVOKABLE void shoot(double power, double angle);
     Q_INVOKABLE void placeWhiteBall(double x, double y);
+    Q_INVOKABLE void setPaused(bool p);
+    Q_INVOKABLE void resetGame();
+    Q_INVOKABLE void startGame(int mode); // Remplace resetGame() pour le QML
 
 
 
@@ -57,10 +63,15 @@ public:
     bool allBallsSunk() const;
 
 signals:
-    // 3. Les signaux de notification (INDISPENSABLES pour le QML)
+    // 3. Les signaux de notification
     void scoreChanged();
     void allBallsChanged();
     void stateChanged();
+    void playShootSound();
+    void playBallCollisionSound();
+    void playRailCollisionSound();
+    void playPocketSound(bool isFoul, double x, double y);
+    void gameOverEvent(bool isVictory, QString reason);
 };
 
 #endif // GAMEMANAGER_H

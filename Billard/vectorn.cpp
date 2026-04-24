@@ -1,6 +1,7 @@
 #include "VectorN.h"
 #include <iostream>
 #include <cmath>
+#include <stdexcept>
 
 
 // Permet de faire des vecteurs x,y et potentiellement de dimension supérieure et des faire des calculs avec plus simplement qu'avec std::vector
@@ -8,7 +9,11 @@ using namespace std;
 
 // Constructeur
 VectorN::VectorN(int n) {
-    taille = (n > 0) ? n : 2;
+    if (n <= 0) {
+        // Au lieu de corriger silencieusement, on lève une exception
+        throw std::invalid_argument("Erreur VectorN : La taille du vecteur doit être strictement positive.");
+    }
+    taille = n;
     tab = new double[taille];
     for (int i = 0; i < taille; i++) {
         tab[i] = 0.0;
@@ -47,10 +52,11 @@ VectorN& VectorN::operator=(const VectorN& other) {
 
 // Accès sécurisé aux éléments
 double& VectorN::operator[](int i) {
-    if (i >= 0 && i < taille) {
-        return tab[i];
+    if (i < 0 || i >= taille) {
+        // out_of_range est l'exception standard pour les dépassements de mémoire
+        throw std::out_of_range("Erreur VectorN : Indice en dehors des limites du tableau.");
     }
-    return tab[0];
+    return tab[i];
 }
 
 //affichage du contenu du vecteur
@@ -80,13 +86,17 @@ VectorN VectorN::operator*(double scalar) const {
 }
 
 VectorN VectorN::operator+(const VectorN& v) const {
-    // On crée un nouveau vecteur de même taille pour stocker le résultat
+    if (this->taille != v.taille) {
+        throw std::invalid_argument("Erreur VectorN : Addition impossible entre des vecteurs de tailles différentes.");
+    }
+
     VectorN result(taille);
     for (int i = 0; i < taille; i++) {
         result.tab[i] = this->tab[i] + v.tab[i];
     }
-    return result; // On retourne l'objet par valeur
+    return result;
 }
+
 
 double VectorN::getY() const {
     if (taille >= 2) {
@@ -96,10 +106,13 @@ double VectorN::getY() const {
 }
 
 VectorN VectorN::operator-(const VectorN& v) const {
+    if (this->taille != v.taille) {
+        throw std::invalid_argument("Erreur VectorN : Soustraction impossible entre des vecteurs de tailles différentes.");
+    }
+
     VectorN diff(taille);
-    for (int i = 0; i< taille; i++){
-        diff.tab[i]= this->tab[i] - v.tab[i];
-}
+    for (int i = 0; i < taille; i++){
+        diff.tab[i] = this->tab[i] - v.tab[i];
+    }
     return diff;
 }
-
